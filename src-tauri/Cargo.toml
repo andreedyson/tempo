@@ -1,0 +1,26 @@
+[package]
+name = "tempo"
+version = "0.3.0"
+edition = "2024"
+description = "A native macOS menu bar app that shows subscriptions and recurring bills on a month dial and reminds you before they're due."
+license = "MIT"
+repository = "https://github.com/andreedyson/tempo"
+
+[dependencies]
+block2 = "0.6.2"
+chrono = { version = "0.4.46", default-features = false, features = ["std", "clock", "serde"] }
+objc2 = "0.6.5"
+objc2-app-kit = "0.3.2"
+objc2-foundation = "0.3.2"
+objc2-service-management = "0.3.2"
+objc2-user-notifications = "0.3.2"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+tauri = { version = "2", features = ["tray-icon", "macos-private-api", "image-png"] }
+uuid = { version = "1.30.0", features = ["v4"] }
+
+[profile.release]
+strip = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tempo icon proof sheet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font: 500 13px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #eceef2;
+      color: #14171d;
+      padding: 28px;
+      display: grid;
+      gap: 20px;
+    }
+    h1 { font-size: 16px; font-weight: 700; }
+    h2 { font-size: 12px; font-weight: 600; color: #5b6370; margin-bottom: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .card {
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .light { background: #ffffff; color: #14171d; border: 1px solid rgba(0,0,0,0.08); }
+    .dark { background: #181a20; color: #f2f4f7; border: 1px solid rgba(255,255,255,0.1); }
+    .dark h2 { color: #9aa2b0; }
+    .row { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+    .item { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 11px; }
+    .item span { opacity: 0.65; }
+    .menubar {
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .light .menubar { background: #e8eaef; color: #000; }
+    .dark .menubar { background: #262932; color: #fff; }
+    .dark .tray { filter: invert(1); }
+  </style>
+</head>
+<body>
+  <h1>Tempo icon proof sheet</h1>
+  <div class="grid">
+    <section class="card light">
+      <h2>App icon on light surface</h2>
+      <div class="row">
+        <div class="item"><img src="./app.svg" width="128" height="128" /><span>128 px</span></div>
+        <div class="item"><img src="./app.svg" width="64" height="64" /><span>64 px</span></div>
+        <div class="item"><img src="./app.svg" width="32" height="32" /><span>32 px</span></div>
+        <div class="item"><img src="./app.svg" width="16" height="16" /><span>16 px</span></div>
+      </div>
+      <h2>Menu bar glyph (light)</h2>
+      <div class="row">
+        <div class="menubar"><img class="tray" src="./tray.svg" width="18" height="18" /><span>2d</span></div>
+        <div class="item"><img class="tray" src="./tray.svg" width="36" height="36" /><span>2x</span></div>
+      </div>
+    </section>
+
+    <section class="card dark">
+      <h2>App icon on dark surface</h2>
+      <div class="row">
+        <div class="item"><img src="./app.svg" width="128" height="128" /><span>128 px</span></div>
+        <div class="item"><img src="./app.svg" width="64" height="64" /><span>64 px</span></div>
+        <div class="item"><img src="./app.svg" width="32" height="32" /><span>32 px</span></div>
+        <div class="item"><img src="./app.svg" width="16" height="16" /><span>16 px</span></div>
+      </div>
+      <h2>Menu bar glyph (dark, inverted template)</h2>
+      <div class="row">
+        <div class="menubar"><img class="tray" src="./tray.svg" width="18" height="18" /><span>2d</span></div>
+        <div class="item"><img class="tray" src="./tray.svg" width="36" height="36" /><span>2x</span></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

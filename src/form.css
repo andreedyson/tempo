@@ -1,0 +1,43 @@
+/* Schedule controls in the payment form. Colours come from the tokens in style.css. */
+.repeats { display: flex; gap: 2px; padding: 3px; border-radius: 12px; background: var(--well); }
+.repeats button {
+  flex: 1 1 auto;
+  height: 29px;
+  padding: 0 6px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 580;
+  white-space: nowrap;
+  color: var(--ink-2);
+  transition: background-color 120ms, color 120ms;
+}
+.repeats button:hover { color: var(--ink); }
+.repeats button[aria-pressed="true"] { background: var(--raised); color: var(--ink); box-shadow: var(--lift); }
+
+.fields .every { display: flex; align-items: center; gap: 8px; padding: 9px 2px 0; font-weight: 560; }
+.fields .every input { width: 58px; text-align: center; font-weight: 640; }
+
+.date-value {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 35px;
+  padding: 0 9px 0 11px;
+  border-radius: 11px;
+  background: var(--raised);
+  box-shadow: var(--lift);
+}
+.date-value svg { color: var(--ink-3); }
+.date-month { margin-top: 6px; padding: 6px 8px 8px; border-radius: 14px; background: var(--raised); box-shadow: var(--lift); }
+.date-month header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 2px; }
+.date-month strong { font-weight: 640; }
+.date-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; justify-items: center; }
+.date-grid span { font-size: 11px; font-weight: 580; color: var(--ink-3); }
+.date-grid button { width: 28px; height: 27px; border-radius: 9px; font-weight: 520; }
+.date-grid button:hover { background: var(--well); }
+.date-grid .is-today { box-shadow: inset 0 0 0 1.5px var(--ink-3); }
+.date-grid button[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); font-weight: 720; }
+
+.next-dates { margin-top: -6px; padding-left: 2px; font-size: 12px; font-weight: 600; color: var(--ink); }
+.next-dates span { font-weight: 460; color: var(--ink-3); }

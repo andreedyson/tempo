@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#262A34"/>
+      <stop offset="55%" stop-color="#1B1E26"/>
+      <stop offset="100%" stop-color="#12141A"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="512" y1="100" x2="512" y2="924" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="20%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="sheet" x1="512" y1="256" x2="512" y2="808" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F7F8FA"/>
+      <stop offset="100%" stop-color="#EBEEF3"/>
+    </linearGradient>
+    <linearGradient id="underSheet" x1="512" y1="700" x2="512" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#BFC6D2"/>
+      <stop offset="100%" stop-color="#8F98A8"/>
+    </linearGradient>
+    <linearGradient id="underReveal" x1="650" y1="646" x2="806" y2="804" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#B2BAC8"/>
+      <stop offset="48%" stop-color="#D5DBE4"/>
+      <stop offset="100%" stop-color="#E8ECF2"/>
+    </linearGradient>
+    <linearGradient id="curlFlap" x1="616" y1="614" x2="726" y2="724" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="48%" stop-color="#EEF1F6"/>
+      <stop offset="100%" stop-color="#C8D0DC"/>
+    </linearGradient>
+    <linearGradient id="pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F6DEAA"/>
+      <stop offset="38%" stop-color="#D9B466"/>
+      <stop offset="100%" stop-color="#9A762F"/>
+    </linearGradient>
+    <linearGradient id="sticker" x1="336" y1="396" x2="574" y2="664" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#22B96E"/>
+      <stop offset="100%" stop-color="#0E824A"/>
+    </linearGradient>
+    <filter id="padShadow" x="-15%" y="-10%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#05070B" flood-opacity="0.56"/>
+    </filter>
+    <filter id="stickerShadow" x="-22%" y="-16%" width="148%" height="152%">
+      <feDropShadow dx="4" dy="15" stdDeviation="15" flood-color="#0A2B1A" flood-opacity="0.26"/>
+    </filter>
+    <filter id="curlShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="-6" dy="-6" stdDeviation="11" flood-color="#11151E" flood-opacity="0.2"/>
+    </filter>
+    <filter id="pinShadow" x="-25%" y="-10%" width="150%" height="135%">
+      <feDropShadow dx="0" dy="8" stdDeviation="7" flood-color="#0B0E14" flood-opacity="0.34"/>
+    </filter>
+    <clipPath id="squircle">
+      <rect x="100" y="100" width="824" height="824" rx="186"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#bg)"/>
+    <rect x="102" y="102" width="820" height="820" rx="184" fill="none" stroke="url(#rim)" stroke-width="4"/>
+
+    <!-- Desk calendar pad stack -->
+    <g filter="url(#padShadow)">
+      <!-- Stacked lower sheet peeking at the bottom -->
+      <rect x="246" y="308" width="532" height="530" rx="82" fill="url(#underSheet)"/>
+
+      <!-- Next sheet visible beneath the peeled bottom-right corner -->
+      <path d="M214 326 C214 288 244 258 282 258 H742 C780 258 810 288 810 326 V724 C810 770 772 808 726 808 H298 C252 808 214 770 214 724 Z" fill="url(#underReveal)"/>
+
+      <!-- Main white paper sheet with peeled bottom-right corner -->
+      <path d="M214 326 C214 288 244 258 282 258 H742 C780 258 810 288 810 326 V624 L626 808 H298 C252 808 214 770 214 724 Z" fill="url(#sheet)"/>
+
+      <!-- Crisp top paper highlight -->
+      <path d="M282 260 H742" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity="0.9"/>
+
+      <!-- Subtle tear-off perforation line -->
+      <g fill="#C4CCD8" opacity="0.9">
+        <circle cx="256" cy="350" r="4.5"/>
+        <circle cx="288" cy="350" r="4.5"/>
+        <circle cx="320" cy="350" r="4.5"/>
+        <circle cx="352" cy="350" r="4.5"/>
+        <circle cx="384" cy="350" r="4.5"/>
+        <circle cx="416" cy="350" r="4.5"/>
+        <circle cx="448" cy="350" r="4.5"/>
+        <circle cx="480" cy="350" r="4.5"/>
+        <circle cx="512" cy="350" r="4.5"/>
+        <circle cx="544" cy="350" r="4.5"/>
+        <circle cx="576" cy="350" r="4.5"/>
+        <circle cx="608" cy="350" r="4.5"/>
+        <circle cx="640" cy="350" r="4.5"/>
+        <circle cx="672" cy="350" r="4.5"/>
+        <circle cx="704" cy="350" r="4.5"/>
+        <circle cx="736" cy="350" r="4.5"/>
+        <circle cx="768" cy="350" r="4.5"/>
+      </g>
+
+      <!-- Curled page corner flap -->
+      <path d="M626 808 L810 624 C758 632 710 630 680 630 C642 630 632 642 632 680 C632 710 634 758 626 808 Z" fill="url(#curlFlap)" filter="url(#curlShadow)"/>
+    </g>
+
+    <!-- Twin punched eyelets and warm-brass binding posts -->
+    <g filter="url(#pinShadow)">
+      <circle cx="364" cy="296" r="35" fill="#171A21" opacity="0.24"/>
+      <circle cx="660" cy="296" r="35" fill="#171A21" opacity="0.24"/>
+
+      <rect x="334" y="180" width="60" height="134" rx="30" fill="url(#pin)"/>
+      <rect x="336" y="182" width="56" height="130" rx="28" fill="none" stroke="#FFF6DC" stroke-opacity="0.42" stroke-width="3"/>
+      <circle cx="364" cy="284" r="13" fill="#634818" opacity="0.48"/>
+
+      <rect x="630" y="180" width="60" height="134" rx="30" fill="url(#pin)"/>
+      <rect x="632" y="182" width="56" height="130" rx="28" fill="none" stroke="#FFF6DC" stroke-opacity="0.42" stroke-width="3"/>
+      <circle cx="660" cy="284" r="13" fill="#634818" opacity="0.48"/>
+    </g>
+
+    <!-- Tilted emerald due-date sticker with crisp checkmark -->
+    <g transform="rotate(-7 458 534)" filter="url(#stickerShadow)">
+      <rect x="332" y="408" width="252" height="252" rx="64" fill="url(#sticker)"/>
+      <rect x="334" y="410" width="248" height="248" rx="62" fill="none" stroke="#FFFFFF" stroke-opacity="0.24" stroke-width="4"/>
+      <path d="M400 538 L440 578 L522 490" fill="none" stroke="#FFFFFF" stroke-width="36" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>
