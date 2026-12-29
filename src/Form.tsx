@@ -3,7 +3,7 @@ import { amountText, editAmount, parseAmount, type Style } from "./amount";
 import { api, formatDate, type Item, type Repeat, type View } from "./api";
 import { DatePicker } from "./DatePicker";
 import "./form.css";
-import { Icon, PageHeader, Select } from "./parts";
+import { Icon, PageHeader, Segments, Select } from "./parts";
 import { Picker } from "./Picker";
 
 /** A new payment has `id: null` and only what the user picked so far. */
@@ -134,7 +134,7 @@ export function Form({ view, draft, onDone, onSaved }: Props) {
         <div className="pair">
           <label className="grow">
             <span>Amount</span>
-<AmountInput value={amount} style={style} autoFocus={!!name && !existing} onText={setAmount} />
+            <AmountInput value={amount} style={style} autoFocus={!!name && !existing} onText={setAmount} />
           </label>
           <label>
             <span>Currency</span>
@@ -154,24 +154,18 @@ export function Form({ view, draft, onDone, onSaved }: Props) {
 
         <fieldset>
           <legend>Repeats</legend>
-          <div className="repeats">
-            {REPEATS.map(([id, label]) => (
-              <button
-                type="button"
-                key={id}
-                aria-pressed={id === kind}
-                onClick={() => {
-                  if (first && id === "monthly" && !monthly) {
-                    setDay(Number(first.slice(8)));
-                    setStart(first);
-                  } else if (first && monthly && id !== "monthly") setDate(first);
-                  setKind(id);
-                }}
-              >
-                {id === "days" && validEvery && kind === "days" ? `Every ${everyDays} days` : label}
-              </button>
-            ))}
-          </div>
+          <Segments
+            className="repeats"
+            value={kind}
+            options={REPEATS.map(([id, label]) => [id, id === "days" && validEvery && kind === "days" ? `Every ${everyDays} days` : label] as const)}
+            onChange={(id) => {
+              if (first && id === "monthly" && !monthly) {
+                setDay(Number(first.slice(8)));
+                setStart(first);
+              } else if (first && monthly && id !== "monthly") setDate(first);
+              setKind(id);
+            }}
+          />
           {kind === "days" && (
             <label className="every">
               Every

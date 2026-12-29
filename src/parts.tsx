@@ -1,4 +1,4 @@
-import type { ComponentProps, ReactNode } from "react";
+import { type ComponentProps, type CSSProperties, type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import { GLYPHS } from "./glyphs";
 
 export type GlyphName = keyof typeof GLYPHS;
@@ -41,13 +41,11 @@ export function TempoMark({ size = 48 }: { size?: number }) {
   );
 }
 
-/** Precision instrument verification seal for paid items on day cards. */
+/** The rubber stamp a payment gets on the day card. `fresh` lands it. */
 export function PaidSeal({ fresh = false, compact = false }: { fresh?: boolean; compact?: boolean }) {
   return (
     <span className={`paid-seal${compact ? " compact" : ""}${fresh ? " fresh" : ""}`}>
-      <span className="paid-seal-dot" aria-hidden="true">
-        <Glyph name="check" size={compact ? 7.5 : 9} />
-      </span>
+      <Glyph name="check" size={compact ? 8 : 10} />
       <span>Paid</span>
     </span>
   );
@@ -59,7 +57,7 @@ export function Icon({ icon, size }: { icon: string; size: number }) {
   return (
     <span className={`icon ${kind === "brand" ? "" : `category cat-${id}`}`} style={{ width: size, height: size }}>
       {kind === "brand" ? (
-        <img src={`/brands/${id}.svg`} alt="" draggable={false} />
+        <img src={`/brands/${id}.svg`} alt="" draggable={false} decoding="sync" />
       ) : (
         <Glyph name={(id in GLYPHS ? id : "other") as GlyphName} size={size * 0.6} />
       )}
@@ -98,6 +96,85 @@ export function Select({ children, ...rest }: ComponentProps<"select">) {
     <span className="select">
       <select {...rest}>{children}</select>
       <Glyph name="updown" size={12} />
+    </span>
+  );
+}
+
+/** A segmented control. The raised part slides to the chosen segment, whatever its width. */
+export function Segments<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+  className = "",
+}: {
+  value: T;
+  options: readonly (readonly [id: T, content: ReactNode])[];
+  onChange: (id: T) => void;
+  label?: string;
+  className?: string;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const [clip, setClip] = useState<string>();
+
+  useLayoutEffect(() => {
+    const active = box.current?.querySelector<HTMLElement>('[aria-pressed="true"]');
+    if (!box.current || !active) return;
+    const whole = box.current;
+    const measure = () => {
+      const left = active.offsetLeft;
+      const right = whole.clientWidth - left - active.offsetWidth;
+      setClip(`inset(0 ${right}px 0 ${left}px round var(--segment-radius))`);
+    };
+    measure();
+    // The font arrives after the first paint and changes the widths.
+    const watch = new ResizeObserver(measure);
+    watch.observe(active);
+    return () => watch.disconnect();
+  }, [value]);
+
+  return (
+    <div className={`segments ${className}`} role="group" aria-label={label} ref={box}>
+      <span className="segments-thumb" aria-hidden="true">
+        <i style={{ clipPath: clip ?? "inset(0 100% 0 0)" }} />
+      </span>
+      {options.map(([id, content]) => (
+        <button type="button" key={id} aria-pressed={id === value} onClick={() => onChange(id)}>
+          {content}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** The check beside "All paid". Paying the last bill, and only that, throws paper confetti. */
+export function PaidMark({ party }: { party: boolean }) {
+  return (
+    <span className={`paid-mark${party ? " fresh" : ""}`} aria-hidden="true">
+      <Glyph name="check" size={13} />
+      {party && <Confetti />}
+    </span>
+  );
+}
+
+function Confetti() {
+  const bits = useRef(
+    Array.from({ length: 22 }, (_, i) => {
+      const angle = (-100 + (i / 21) * 150 + (Math.random() - 0.5) * 16) * (Math.PI / 180);
+      const reach = 46 + Math.random() * 74;
+      return {
+        "--x": `${(Math.cos(angle) * reach).toFixed(0)}px`,
+        "--y": `${(Math.sin(angle) * reach * 0.6).toFixed(0)}px`,
+        "--spin": `${Math.round(Math.random() * 540 - 270)}deg`,
+        animationDelay: `${Math.round(Math.random() * 70)}ms`,
+      } as CSSProperties;
+    }),
+  );
+  return (
+    <span className="confetti">
+      {bits.current.map((style, i) => (
+        <i key={i} style={style} />
+      ))}
     </span>
   );
 }

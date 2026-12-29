@@ -17,7 +17,7 @@
 </div>
 
 <p align="center">
-  <img src="docs/screenshots/overview.png" alt="Tempo overview showing Light Dial, Every 30 days form, Dark Grid, and Dark Dial" width="100%" />
+  <img src="docs/screenshots/overview.png" alt="Tempo overview showing the desk calendar, the Every 30 days form, and the calendar and dial in dark mode" width="100%" />
 </p>
 
 ---
@@ -28,14 +28,14 @@ Most subscription trackers want an account, a cloud sync subscription of their o
 
 ### Highlights
 
-- **Month Dial & Classic Grid** — See the whole month as a watch-face dial with a live hand marking today, real brand icons pinned to their due dates, and what's left to pay in the center. Prefer a traditional calendar? Toggle to **Grid** anytime.
+- **Month Dial & Desk Calendar** — See the whole month as a watch-face dial with a hand on today and your bills pinned to their due dates, or toggle to **Grid** for a spiral-bound desk calendar whose pages really turn. Every month has its own accent color.
 - **Flexible Recurrence Rules** — Supports **Weekly**, **Monthly**, **Every N days** (great for 30-day ISP bills that drift across calendar months: `6 Dec → 5 Jan → 4 Feb → 6 Mar`), **Yearly**, and **One-time** bills.
 - **Smart Month-End Clamping** — A monthly bill due on the 29th, 30th, or 31st automatically lands on the last day of shorter months (e.g., Feb 28/29), then returns to its original day the next month.
 - **Multi-Currency Without Fake Conversion** — Track bills in `USD`, `IDR`, `EUR`, `GBP`, `SGD`, `MYR`, `AUD`, and `JPY` with live thousand/decimal formatting as you type. Totals stay separate per currency instead of guessing exchange rates.
 - **Per-Occurrence Paid & Overdue Tracking** — Marking December as paid leaves January unpaid, is always undoable, and immediately cancels remaining reminders for that cycle. Unpaid past bills stay visibly **Overdue** rather than silently rolling over.
 - **Native macOS Notifications** — Fires one day before and on the due day at your chosen time, even with the popover closed. Includes an interactive **Mark as paid** action right on the banner, and catches up once after sleep or restart without duplicates.
 - **100% Local & Offline** — 38 bundled official brand SVGs, Phosphor category icons for utilities/rent, and a locally bundled **Mona Sans** font. Zero network calls, zero accounts, zero telemetry.
-- **Light, Dark & Match Mac** — Defaults to a warm daylight palette with full dark mode support.
+- **Light, Dark & Match Mac** — Full dark mode support, and calmer motion when macOS **Reduce motion** is on.
 
 ---
 
@@ -45,9 +45,9 @@ Most subscription trackers want an account, a cloud sync subscription of their o
 | :---: | :---: | :---: |
 | <img src="docs/screenshots/dial-light.png" alt="Month dial in light mode" width="260" /> | <img src="docs/screenshots/dial-dark.png" alt="Month dial in dark mode" width="260" /> | <img src="docs/screenshots/day-light.png" alt="Day detail card with Mark as paid" width="260" /> |
 
-| Every N Days + Live Price Formatting | Calendar Grid (Dark) |
-| :---: | :---: |
-| <img src="docs/screenshots/form-30-days.png" alt="New payment form with 30-day recurrence preview" width="260" /> | <img src="docs/screenshots/grid-dark.png" alt="Calendar grid in dark mode" width="260" /> |
+| Every N Days + Live Price Formatting | Desk Calendar (Light) | Desk Calendar (Dark) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/form-30-days.png" alt="New payment form with 30-day recurrence preview" width="260" /> | <img src="docs/screenshots/grid-light.png" alt="Desk calendar in light mode" width="260" /> | <img src="docs/screenshots/grid-dark.png" alt="Desk calendar in dark mode" width="260" /> |
 
 ---
 
@@ -156,7 +156,10 @@ pnpm app:build   # Build the release macOS .app bundle
 | `src-tauri/src/money.rs` | Multi-currency integer formatting and per-currency totals |
 | `src-tauri/src/login.rs` | macOS `SMAppService` Open-at-Login integration |
 | `src-tauri/src/tests.rs` | 37 automated tests covering month ends, 30-day cycles, sleep/restart catch-up, and migrations |
-| `src/Dial.tsx` | Interactive watch-face Month Dial and Calendar Grid views |
+| `src/Month.tsx` | The month: headline, pager, and either the dial or the desk calendar |
+| `src/Pad.tsx` | The desk calendar and its turning page |
+| `src/Dial.tsx` | The watch-face month dial |
+| `src/calendar.ts` | Shared day states, the headline text, and the color of each month |
 | `src/Form.tsx` & `src/amount.ts` | Add/edit payment form with live currency-aware price formatting and next-date preview |
 | `src/Settings.tsx` | Appearance, reminder time, menu bar countdown, and login settings |
 | `public/brands/` | 38 locally bundled official brand SVGs (see [docs/ICONS.md](docs/ICONS.md)) |

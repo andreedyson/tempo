@@ -15,7 +15,7 @@ export function Picker({ title, onBack, onPick }: Props) {
     <div className="picks">
       {list.map(([id, name]) => (
         <button type="button" key={id} onClick={() => onPick(`${kind}:${id}`, id === "other" ? "" : name)}>
-          <Icon icon={`${kind}:${id}`} size={42} />
+          <Icon icon={`${kind}:${id}`} size={44} />
           <span>{name}</span>
         </button>
       ))}

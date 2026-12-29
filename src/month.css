@@ -1,0 +1,647 @@
+/* The headline, the desk calendar and the dial. Colours come from the tokens in style.css. */
+
+.month { position: relative; z-index: 2; flex: none; }
+/* The page swings over the top bar on its way round. */
+.month.is-turning { z-index: 6; }
+
+/* ---------------- Headline and pager ---------------- */
+
+.headline { display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 62px; padding: 0 14px 2px 18px; }
+.headline-read { min-width: 0; animation: fadeIn 220ms ease; }
+.headline-title, .headline-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 27px;
+  font-weight: 800;
+  font-stretch: 108%;
+  letter-spacing: -0.028em;
+  line-height: 32px;
+  white-space: nowrap;
+}
+.headline-title { gap: 7px; font-size: 25px; }
+.headline-title span { font-weight: 420; color: var(--ink-3); }
+.headline-amounts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 9px; font-weight: 800; font-stretch: 106%; letter-spacing: -0.032em; }
+.headline-amounts.one { font-size: 32px; line-height: 36px; }
+.headline-amounts.long { font-size: 26px; }
+.headline-amounts.longest { font-size: 21px; }
+.headline-amounts.two { font-size: 24px; line-height: 30px; }
+.headline-amounts.two > :last-child { font-size: 17px; font-weight: 680; color: var(--ink-2); letter-spacing: -0.02em; }
+.headline-amounts.many { font-size: 15px; line-height: 19px; font-weight: 720; letter-spacing: -0.015em; }
+.headline-label { font-size: 12.5px; line-height: 16px; font-weight: 540; color: var(--ink-2); white-space: nowrap; }
+.headline-paid { color: var(--paid-ink); font-weight: 640; }
+.headline-label .headline-paid { margin-left: 7px; }
+
+.month-controls { display: flex; align-items: center; gap: 7px; flex: none; }
+.pager { display: flex; border-radius: 17px; background: var(--paper); box-shadow: var(--lift); padding: 2px; }
+
+.paid-mark { position: relative; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; background: var(--paid-ink); color: var(--paper); flex: none; }
+.paid-mark.fresh { animation: land 420ms var(--settle) backwards; }
+@keyframes land { from { opacity: 0; transform: scale(0.5) rotate(-30deg); } }
+.confetti { position: absolute; left: 50%; top: 50%; z-index: 20; pointer-events: none; }
+.confetti i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: scatter 1000ms var(--ease) both;
+}
+.confetti i:nth-child(3n) { background: var(--paper); box-shadow: 0 0 0 0.5px var(--edge); }
+.confetti i:nth-child(3n + 1) { width: 5px; height: 9px; border-radius: 1.5px; background: var(--paid-ink); }
+@keyframes scatter {
+  0% { transform: none; opacity: 1; }
+  60% { opacity: 1; }
+  100% { transform: translate(var(--x), calc(var(--y) + 34px)) rotate(var(--spin)); opacity: 0; }
+}
+
+/* Both layouts take the same room, so switching never moves the list below. */
+.stage { position: relative; height: 312px; animation: stageIn 320ms var(--ease); }
+@keyframes stageIn { from { opacity: 0; transform: translateY(8px) scale(0.975); } }
+
+/* ---------------- The desk calendar ---------------- */
+
+.pad {
+  --page-w: 364px;
+  --page-h: 290px;
+  --page-radius: 18px;
+  position: absolute;
+  left: 14px;
+  top: 9px;
+  width: var(--page-w);
+  height: var(--page-h);
+}
+.pad-sheet, .pad-page { position: absolute; inset: 0; border-radius: var(--page-radius); }
+.pad-sheet { background: var(--paper-under); box-shadow: 0 0 0 0.5px var(--edge); }
+.pad-sheet.second { transform: translateY(3.5px) scaleX(0.985); box-shadow: 0 0 0 0.5px var(--edge); }
+.pad-sheet.third { transform: translateY(7px) scaleX(0.968); box-shadow: var(--lift-high); }
+.pad-page {
+  background: var(--paper);
+  box-shadow: 0 0 0 0.5px var(--edge);
+  transform-origin: 50% 0;
+  transform: perspective(1100px) rotateX(0deg);
+  transition: transform 260ms var(--ease);
+}
+/* Reaching for "next" already loosens the page. */
+@media (hover: hover) {
+  .month:not(.is-turning):has(.to-next:hover) .pad-page { transform: perspective(1100px) rotateX(4.5deg); }
+}
+
+.page-face { position: relative; width: var(--page-w); height: var(--page-h); padding: 19px 10px 7px; display: flex; flex-direction: column; }
+/* The punched holes */
+.page-face::before {
+  content: "";
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 5px;
+  height: 7px;
+  background: radial-gradient(circle at center, light-dark(#8b8e95, #0c0d0e) 2.8px, transparent 3.3px) 0 0 / calc(100% / 13) 100%;
+}
+.page-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 9px 5px; flex: none; white-space: nowrap; }
+.page-title h2 { font-size: 18px; line-height: 24px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.022em; }
+.page-title h2 span { font-weight: 420; font-stretch: 100%; color: var(--ink-3); }
+.page-title p { font-size: 12px; font-weight: 540; color: var(--ink-3); }
+.weekdays { display: grid; grid-template-columns: repeat(7, 1fr); flex: none; padding-bottom: 2px; text-align: center; font-size: 11px; line-height: 14px; font-weight: 600; color: var(--ink-3); }
+
+.day-grid.slice { position: absolute; left: 10px; right: 10px; top: 64px; bottom: 7px; }
+.no-holes::before { display: none; }
+.day-grid { position: relative; flex: 1; min-height: 0; display: grid; grid-template: repeat(var(--rows), 1fr) / repeat(7, 1fr); }
+.day-marker {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(100% / 7);
+  height: calc(100% / var(--rows));
+  padding: 1px 3px;
+  transition: transform 300ms var(--ease);
+}
+.day-marker::before { content: ""; display: block; height: 100%; border-radius: 13px; background: var(--accent-wash); box-shadow: inset 0 0 0 1.75px var(--accent); animation: popIn 200ms var(--ease); }
+
+.day { position: relative; display: grid; place-items: center; min-width: 0; min-height: 0; border-radius: 13px; }
+.day-num {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  font-size: 13px;
+  font-weight: 620;
+  letter-spacing: -0.01em;
+  transition: background-color 150ms, color 150ms, transform 200ms var(--ease);
+}
+.weekend .day-num, .past .day-num { color: var(--ink-3); font-weight: 520; }
+.outside .day-num { color: var(--faint); font-weight: 520; }
+.today .day-num { background: var(--accent); color: var(--on-accent); font-weight: 760; }
+button.day:active .day-num { transform: scale(0.88); }
+@media (hover: hover) {
+  button.day:not(.today):not(.selected):hover .day-num { background: var(--well); }
+}
+
+/* Bills are stickers, put on by hand */
+.stickers { display: grid; place-items: center; transform: translateY(-2px); }
+.sticker { grid-area: 1 / 1; transform: rotate(var(--tilt)); transition: transform 280ms var(--settle), opacity 200ms; }
+.sticker .icon {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 1.5px 3px 1px light-dark(rgb(20 22 26 / 0.16), rgb(0 0 0 / 0.45));
+  overflow: visible;
+  transition: filter 240ms, opacity 240ms;
+}
+.sticker .icon img { border-radius: 24%; }
+.two .sticker:nth-child(1) { transform: translate(-9px, -1px) rotate(-7deg); z-index: 1; }
+.two .sticker:nth-child(2) { transform: translate(9px, 0) rotate(6deg); }
+.icon.more { background: var(--ink-2); color: var(--paper); font-size: 11px; font-weight: 740; }
+.sticker.paid .icon { opacity: 0.5; }
+.outside .stickers { opacity: 0.55; }
+.hinted .stickers { opacity: 1; }
+.hinted .sticker { transform: translateY(-3px) rotate(0deg) scale(1.16); }
+.hinted .two .sticker:nth-child(1) { transform: translate(-12px, -3px) rotate(-12deg) scale(1.1); }
+.hinted .two .sticker:nth-child(2) { transform: translate(12px, -2px) rotate(11deg) scale(1.1); }
+
+.day-chip {
+  position: absolute;
+  z-index: 2;
+  left: calc(50% + 3px);
+  top: calc(50% + 4px);
+  display: inline-flex;
+  align-items: center;
+  height: 15px;
+  padding: 0 4.5px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 0 0 0.5px var(--edge), 0 1px 2px light-dark(rgb(20 22 26 / 0.12), rgb(0 0 0 / 0.4));
+  font-size: 10.5px;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+  line-height: 15px;
+  transition: background-color 200ms, color 200ms;
+}
+.two + .day-chip { left: 50%; transform: translateX(-50%); }
+.rows-6 .day-chip { top: calc(50% + 1px); }
+/* The check waits inside the chip and slides out when the day gets paid. */
+.chip-mark { display: grid; place-items: center; width: 0; opacity: 0; transform: scale(0.3); transition: opacity 200ms, transform 320ms var(--settle); }
+.paid .chip-mark, .overdue .chip-mark { width: 10px; margin-left: -1px; opacity: 1; transform: none; }
+.day.paid .day-chip { background: var(--paid-bg); color: var(--paid-ink); }
+.day.overdue .day-chip { background: var(--late-badge); color: #fff; }
+.day.today .day-chip { background: var(--accent); color: var(--on-accent); }
+.outside .day-chip { color: var(--ink-3); }
+
+/* A payment that was just added is slapped onto its day. */
+.landed .stickers, .landed .dial-icon-wrap { animation: slap 460ms var(--ease) 240ms backwards; }
+@keyframes slap {
+  0% { opacity: 0; transform: translateY(-16px) scale(2.2) rotate(14deg); }
+  55% { opacity: 1; transform: translateY(-1px) scale(0.9); }
+}
+.arrive-open .has-bills:not(.landed) .stickers { animation: stick 340ms var(--ease) 200ms backwards; }
+@keyframes stick { from { opacity: 0; transform: translateY(-6px) scale(1.25); } }
+
+.rings { position: absolute; z-index: 3; left: 20px; right: 20px; top: -9px; display: grid; grid-template-columns: repeat(13, 1fr); justify-items: center; pointer-events: none; }
+.rings i {
+  width: 6px;
+  height: 20px;
+  border-radius: 3px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.45), transparent 30%, rgb(0 0 0 / 0.28)),
+    linear-gradient(90deg, #767b84, #f3f4f6 32%, #c3c7cd 55%, #6c7079);
+  box-shadow: 0 1px 1.5px rgb(0 0 0 / 0.28);
+}
+
+/* The turning page. See FlyingPage in Pad.tsx. */
+.pad-shadow { position: absolute; inset: 0; border-radius: var(--page-radius); overflow: hidden; pointer-events: none; }
+.pad-shadow div { height: 100%; background: linear-gradient(180deg, transparent, light-dark(rgb(20 22 26 / 0.16), rgb(0 0 0 / 0.45)) 6%, transparent 34%); }
+.pad-scene { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 0; pointer-events: none; }
+.pad-scene * { animation: none !important; transition: none !important; }
+.flyer { transform-origin: 50% 0; transform-style: preserve-3d; }
+.strip { position: absolute; left: 0; top: 100%; width: var(--page-w); height: calc(var(--page-h) / var(--strips)); transform-origin: 50% 0; transform-style: preserve-3d; }
+.flyer > .strip { top: 0; }
+.side { position: absolute; inset: 0 0 -1.2px; overflow: hidden; background: var(--paper); }
+.side.back { background: var(--paper-back); }
+.strip-window { position: absolute; left: 0; top: 0; height: var(--page-h); }
+.side > i { --dark: light-dark(#4a4d54, #000); position: absolute; inset: 0; opacity: 0; }
+.dark-upper { background: linear-gradient(0deg, transparent, var(--dark)); }
+.dark-lower { background: linear-gradient(180deg, transparent, var(--dark)); }
+.flyer > .strip > .side { border-radius: var(--page-radius) var(--page-radius) 0 0; }
+.strip:not(:has(.strip)) > .side { border-radius: 0 0 var(--page-radius) var(--page-radius); }
+
+/* ---------------- The dial ---------------- */
+
+.dial-stage {
+  --dial-bezel: var(--edge);
+  --dial-inner-bezel: var(--edge);
+  --dial-elapsed: light-dark(#f5f5f6, #1b1c1f);
+  --dial-weekend: light-dark(#e6e6e9, #323338);
+  --dial-tick: light-dark(#b9bbc0, #5a5c62);
+  --dial-tick-weekend: var(--ink-3);
+  position: relative;
+  width: 392px;
+  height: 312px;
+}
+.dial-plate {
+  position: absolute;
+  left: 51.5px;
+  top: 11.5px;
+  width: 289px;
+  height: 289px;
+  border-radius: 50%;
+  background: var(--paper);
+  box-shadow: var(--lift-high);
+}
+.dial-rotor {
+  position: absolute;
+  inset: 0;
+  transform-origin: 196px 156px;
+  will-change: transform, opacity;
+}
+.dial-ghost {
+  pointer-events: none;
+  z-index: 1;
+}
+.dial-live {
+  z-index: 2;
+}
+
+/* Rotational instrument turn (420 ms, transform & opacity only) */
+.dial-ghost.out-next {
+  animation: dialOutNext 240ms var(--ease) forwards;
+}
+.dial-ghost.out-prev {
+  animation: dialOutPrev 240ms var(--ease) forwards;
+}
+.dial-live.in-next {
+  animation: dialInNext 420ms var(--ease) both;
+}
+.dial-live.in-prev {
+  animation: dialInPrev 420ms var(--ease) both;
+}
+
+@keyframes dialOutNext {
+  from { opacity: 1; transform: rotate(0deg) scale(1); }
+  to { opacity: 0; transform: rotate(-20deg) scale(0.96); }
+}
+@keyframes dialOutPrev {
+  from { opacity: 1; transform: rotate(0deg) scale(1); }
+  to { opacity: 0; transform: rotate(20deg) scale(0.96); }
+}
+@keyframes dialInNext {
+  from { opacity: 0; transform: rotate(20deg) scale(0.975); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+@keyframes dialInPrev {
+  from { opacity: 0; transform: rotate(-20deg) scale(0.975); }
+  to { opacity: 1; transform: rotate(0deg) scale(1); }
+}
+
+.dial-svg {
+  position: absolute;
+  inset: 0;
+  display: block;
+  pointer-events: none;
+}
+
+.dial-plate {
+  fill: var(--paper);
+}
+.dial-elapsed {
+  fill: var(--dial-elapsed);
+}
+.dial-weekend-band {
+  fill: var(--dial-weekend);
+}
+.dial-bezel-stroke {
+  stroke: var(--dial-bezel);
+  stroke-width: 1;
+}
+.dial-progress-arc {
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.dial-top-anchor {
+  fill: var(--ink-3);
+}
+
+.dial-tick {
+  stroke: var(--dial-tick);
+  stroke-width: 1.05;
+  stroke-linecap: round;
+}
+.dial-tick.is-past { opacity: 0.65; }
+.dial-tick.is-weekend { stroke: var(--dial-tick-weekend); stroke-width: 1.05; }
+.dial-tick.is-monday { stroke: var(--ink); stroke-width: 1.75; opacity: 1; }
+.dial-tick.is-paid { stroke: var(--paid-ink); stroke-width: 1.45; opacity: 0.9; }
+.dial-tick.is-soon { stroke: var(--soon-ink); stroke-width: 1.85; opacity: 1; }
+.dial-tick.is-overdue { stroke: var(--late-ink); stroke-width: 2.2; opacity: 1; }
+.dial-tick.is-selected { stroke: var(--ink); stroke-width: 2.3; opacity: 1; }
+
+.dial-weekday-cue, .dial-date-cue {
+  fill: var(--ink-3);
+  font-size: 8.5px;
+  font-weight: 700;
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.02em;
+}
+.dial-date-cue.is-monday { fill: var(--ink); font-weight: 720; }
+
+/* Today chronometer hand */
+.dial-hand {
+  transform-origin: 196px 156px;
+  transform: rotate(var(--hand-deg, 0deg));
+}
+.dial-hand.sweep-next {
+  animation: handSweepNext 450ms var(--ease) both;
+}
+.dial-hand.sweep-prev {
+  animation: handSweepPrev 450ms var(--ease) both;
+}
+@keyframes handSweepNext {
+  from { transform: rotate(calc(var(--hand-deg, 0deg) - 42deg)); opacity: 0.4; }
+  to { transform: rotate(var(--hand-deg, 0deg)); opacity: 1; }
+}
+@keyframes handSweepPrev {
+  from { transform: rotate(calc(var(--hand-deg, 0deg) + 42deg)); opacity: 0.4; }
+  to { transform: rotate(var(--hand-deg, 0deg)); opacity: 1; }
+}
+
+.dial-hand-tip { fill: var(--accent); }
+.dial-hand-shaft {
+  stroke: var(--accent);
+  stroke-width: 1.85;
+  stroke-linecap: round;
+}
+
+/* Interactive day nodes around the ring */
+.dial-nodes {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.dial-day {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: transform 140ms var(--ease), background-color 130ms, box-shadow 130ms;
+}
+
+/* Empty day buttons: >= 24 x 24 px */
+.dial-day.bare {
+  width: 24px;
+  height: 24px;
+}
+.dial-day.bare .dial-num {
+  font-size: 10.5px;
+  font-weight: 560;
+  line-height: 1;
+  color: var(--ink-2);
+}
+.dial-day.bare.past .dial-num {
+  color: var(--ink-3);
+  font-weight: 480;
+}
+.dial-day.bare.weekend .dial-num {
+  color: var(--dial-tick-weekend);
+}
+.dial-day.bare.monday .dial-num {
+  color: var(--ink);
+  font-weight: 660;
+}
+.dial-day.bare:hover {
+  background: var(--well-2);
+}
+.dial-day.bare.today {
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.dial-day.bare.today .dial-num {
+  color: var(--on-accent);
+  font-weight: 740;
+}
+.dial-day.bare.selected {
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.dial-day.bare.selected .dial-num {
+  color: var(--paper);
+  font-weight: 740;
+}
+
+/* Single-bill day button: 24 x 24 px, upright untilted icon */
+.dial-day.single {
+  width: 24px;
+  height: 24px;
+  border-radius: 7px;
+}
+.dial-icon-wrap {
+  display: grid;
+  place-items: center;
+  border-radius: 5.5px;
+  transition: transform 140ms var(--ease), opacity 140ms;
+}
+.dial-icon-wrap .icon {
+  box-shadow: 0 0 0 1.25px var(--paper);
+}
+.dial-icon-wrap.paid .icon {
+  opacity: 0.68;
+}
+.dial-day.single:hover {
+  z-index: 6;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+.dial-day.single.overdue {
+  box-shadow: 0 0 0 1.5px var(--late-ink);
+  background: var(--late-bg);
+}
+.dial-day.single.today {
+  box-shadow: 0 0 0 1.75px var(--paper), 0 0 0 3.3px var(--accent);
+}
+.dial-day.single.selected {
+  z-index: 7;
+  box-shadow: 0 0 0 1.75px var(--paper), 0 0 0 3.4px var(--ink);
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+/* Multi-bill radial capsule (2 or 3+ bills stacked along the spoke, icons kept 100% upright) */
+.dial-day.multi {
+  width: 24px;
+  border-radius: 12px;
+  background: light-dark(rgb(252 251 248 / 0.88), rgb(35 35 31 / 0.9));
+  box-shadow: inset 0 0 0 0.75px var(--edge);
+  transform: translate(-50%, -50%) rotate(var(--spoke, 0deg));
+  z-index: 4;
+}
+.dial-day.multi:hover {
+  z-index: 7;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--ink-3);
+}
+.dial-day.multi.overdue {
+  background: var(--late-bg);
+  box-shadow: inset 0 0 0 1.5px var(--late-ink);
+}
+.dial-day.multi.today {
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3px var(--accent);
+}
+.dial-day.multi.selected {
+  z-index: 8;
+  background: var(--paper);
+  box-shadow: 0 0 0 1.5px var(--paper), 0 0 0 3.2px var(--ink);
+}
+
+.dial-stack-item {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(var(--spoke, 0deg) * -1));
+  display: grid;
+  place-items: center;
+}
+.dial-stack-item .icon {
+  box-shadow: 0 0 0 1px var(--paper);
+}
+.dial-stack-item.paid .icon {
+  opacity: 0.68;
+}
+
+.dial-stack-count {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(var(--spoke, 0deg) * -1));
+  min-width: 15px;
+  height: 12px;
+  padding: 0 3px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 8.5px;
+  font-weight: 740;
+  line-height: 12px;
+  text-align: center;
+}
+
+/* Non-color status pips positioned radially inward along the spoke (never crowds neighbors) */
+.dial-pip, .dial-stack-pip {
+  position: absolute;
+  z-index: 4;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 0 1.25px var(--paper);
+}
+.dial-pip.radial {
+  left: 50%;
+  top: 50%;
+  transform: translate(calc(-50% + var(--pip-x, 0px)), calc(-50% + var(--pip-y, 0px)));
+}
+.dial-stack-pip {
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(var(--spoke, 0deg) * -1));
+}
+.dial-pip.paid, .dial-stack-pip.paid {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--paid-ink);
+  color: light-dark(#ffffff, #0d2418);
+}
+.dial-pip.overdue, .dial-stack-pip.overdue {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  background: var(--late-badge);
+  color: #ffffff;
+  font-size: 8.5px;
+  font-weight: 850;
+  line-height: 1;
+}
+
+/* The raised centre */
+.dial-center {
+  position: absolute;
+  z-index: 4;
+  left: 112px;
+  top: 72px;
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding-top: 8px;
+  text-align: center;
+  pointer-events: none;
+  background: var(--paper);
+  box-shadow: var(--lift-high);
+}
+.dial-amounts { display: flex; flex-direction: column; align-items: center; font-weight: 800; font-stretch: 104%; letter-spacing: -0.03em; line-height: 1.14; }
+.dial-amt-row { display: inline-flex; }
+.dial-amt-xl { font-size: 30px; }
+.dial-amt-lg { font-size: 22px; }
+.dial-amt-md { font-size: 17px; }
+.dial-amt-duo { font-size: 20px; }
+.dial-amt-duo-sm { font-size: 16.5px; }
+.dial-amt-duo .dial-amt-row:nth-child(2), .dial-amt-duo-sm .dial-amt-row:nth-child(2) { font-size: 0.82em; font-weight: 700; color: var(--ink-2); }
+.dial-amt-multi { font-size: 13.5px; letter-spacing: -0.015em; }
+.dial-text { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 19px; font-weight: 780; letter-spacing: -0.02em; line-height: 1.2; }
+.dial-foot { min-height: 30px; max-width: 140px; font-size: 11.5px; line-height: 15px; font-weight: 540; color: var(--ink-3); }
+.dial-label { display: block; animation: fadeIn 160ms ease; }
+.dial-label .headline-paid { display: block; }
+.dial-inspect { display: block; animation: fadeIn 120ms ease; }
+.dial-inspect strong { display: block; font-weight: 700; color: var(--ink); }
+.dial-inspect span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dial-inspect.overdue span { color: var(--late-ink); }
+.dial-inspect.paid span { color: var(--paid-ink); }
+.dial-pointer { position: absolute; inset: 0; transition: transform 300ms var(--ease); }
+.dial-pointer::before { content: ""; position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--paper); }
+
+.dial-day.hinted { z-index: 9; }
+.dial-day .icon { transition: transform 280ms var(--settle), opacity 200ms, filter 200ms; }
+.dial-day.hinted .icon { transform: scale(1.22); }
+
+/* Opening: the hand sweeps from the first of the month to today. */
+.arrive-open .dial-live:not(.in-next):not(.in-prev) .dial-hand { animation: handArrive 800ms var(--ease) 80ms backwards; }
+@keyframes handArrive { from { transform: rotate(0deg); } }
+
+/* ---------------- Rolling Digits (no tabular-nums) ---------------- */
+
+.rolling-amount {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+}
+.roll-char { display: inline-block; }
+.roll-slot {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.14;
+  vertical-align: bottom;
+}
+.roll-sizer { visibility: hidden; display: inline-block; }
+.roll-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(0%);
+  animation: digitRoll 400ms var(--ease) var(--delay, 0ms) both;
+  will-change: transform;
+}
+.roll-digit {
+  height: 1.14em;
+  line-height: 1.14;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@keyframes digitRoll {
+  from { transform: translateY(0%); }
+  to { transform: translateY(calc(var(--steps) * -1.14em)); }
+}
+
