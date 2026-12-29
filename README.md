@@ -28,7 +28,7 @@ Most subscription trackers want an account, a cloud sync subscription of their o
 
 ### Highlights
 
-- **Month Dial & Desk Calendar** — See the whole month as a watch-face dial with a hand on today and your bills pinned to their due dates, or toggle to **Grid** for a spiral-bound desk calendar whose pages really turn. Every month has its own color.
+- **Month Dial & Desk Calendar** — See the whole month as a watch-face dial with a hand on today and your bills pinned to their due dates, or toggle to **Grid** for a spiral-bound desk calendar whose pages really turn. Every month has its own accent color.
 - **Flexible Recurrence Rules** — Supports **Weekly**, **Monthly**, **Every N days** (great for 30-day ISP bills that drift across calendar months: `6 Dec → 5 Jan → 4 Feb → 6 Mar`), **Yearly**, and **One-time** bills.
 - **Smart Month-End Clamping** — A monthly bill due on the 29th, 30th, or 31st automatically lands on the last day of shorter months (e.g., Feb 28/29), then returns to its original day the next month.
 - **Multi-Currency Without Fake Conversion** — Track bills in `USD`, `IDR`, `EUR`, `GBP`, `SGD`, `MYR`, `AUD`, and `JPY` with live thousand/decimal formatting as you type. Totals stay separate per currency instead of guessing exchange rates.

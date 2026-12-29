@@ -214,7 +214,7 @@ const POSES: Pose[] = Array.from({ length: FRAMES + 1 }, (_, f) => {
   const fall = 90 * between(t, 0.4, 1);
   const bent = (along: number) => Math.min(Math.max((along - crease) / BEND, 0), 1) * 180 + fall;
   // Paper is darkest seen edge-on, and catches the light when it lies flat.
-  const shade = (a: number) => (a <= 180 ? Math.sin((a * Math.PI) / 180) * 0.26 : (a - 180) / 300);
+  const shade = (a: number) => (a <= 180 ? Math.sin((a * Math.PI) / 180) * 0.2 : (a - 180) / 700);
   const angle = Array.from({ length: STRIPS }, (_, i) => bent((i + 0.5) / STRIPS));
   return {
     angle,

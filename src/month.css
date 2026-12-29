@@ -74,11 +74,11 @@
 }
 .pad-sheet, .pad-page { position: absolute; inset: 0; border-radius: var(--page-radius); }
 .pad-sheet { background: var(--paper-under); box-shadow: 0 0 0 0.5px var(--edge); }
-.pad-sheet.second { transform: translateY(3.5px) scaleX(0.985); box-shadow: 0 0 0 0.5px var(--edge), 0 1px 2px var(--well); }
+.pad-sheet.second { transform: translateY(3.5px) scaleX(0.985); box-shadow: 0 0 0 0.5px var(--edge); }
 .pad-sheet.third { transform: translateY(7px) scaleX(0.968); box-shadow: var(--lift-high); }
 .pad-page {
   background: var(--paper);
-  box-shadow: 0 0 0 0.5px var(--edge), 0 1.5px 2px -0.5px var(--well-2);
+  box-shadow: 0 0 0 0.5px var(--edge);
   transform-origin: 50% 0;
   transform: perspective(1100px) rotateX(0deg);
   transition: transform 260ms var(--ease);
@@ -97,7 +97,7 @@
   right: 20px;
   top: 5px;
   height: 7px;
-  background: radial-gradient(circle at center, light-dark(oklch(0.45 0.05 var(--h)), oklch(0.13 0.02 var(--h))) 2.8px, transparent 3.3px) 0 0 / calc(100% / 13) 100%;
+  background: radial-gradient(circle at center, light-dark(#8b8e95, #0c0d0e) 2.8px, transparent 3.3px) 0 0 / calc(100% / 13) 100%;
 }
 .page-title { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 0 9px 5px; flex: none; white-space: nowrap; }
 .page-title h2 { font-size: 18px; line-height: 24px; font-weight: 800; font-stretch: 112%; letter-spacing: -0.022em; }
@@ -133,7 +133,7 @@
 }
 .weekend .day-num, .past .day-num { color: var(--ink-3); font-weight: 520; }
 .outside .day-num { color: var(--faint); font-weight: 520; }
-.today .day-num { background: var(--accent); color: var(--on-accent); font-weight: 760; box-shadow: 0 2px 5px -1px light-dark(oklch(0.4 0.12 var(--h) / 0.5), rgb(0 0 0 / 0.4)); }
+.today .day-num { background: var(--accent); color: var(--on-accent); font-weight: 760; }
 button.day:active .day-num { transform: scale(0.88); }
 @media (hover: hover) {
   button.day:not(.today):not(.selected):hover .day-num { background: var(--well); }
@@ -143,7 +143,7 @@ button.day:active .day-num { transform: scale(0.88); }
 .stickers { display: grid; place-items: center; transform: translateY(-2px); }
 .sticker { grid-area: 1 / 1; transform: rotate(var(--tilt)); transition: transform 280ms var(--settle), opacity 200ms; }
 .sticker .icon {
-  box-shadow: 0 0 0 1.5px var(--paper), 0 1px 2px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.5)), 0 4px 8px -2px light-dark(rgb(0 0 0 / 0.25), rgb(0 0 0 / 0.5));
+  box-shadow: 0 0 0 1.5px var(--paper), 0 1.5px 3px 1px light-dark(rgb(20 22 26 / 0.16), rgb(0 0 0 / 0.45));
   overflow: visible;
   transition: filter 240ms, opacity 240ms;
 }
@@ -151,7 +151,7 @@ button.day:active .day-num { transform: scale(0.88); }
 .two .sticker:nth-child(1) { transform: translate(-9px, -1px) rotate(-7deg); z-index: 1; }
 .two .sticker:nth-child(2) { transform: translate(9px, 0) rotate(6deg); }
 .icon.more { background: var(--ink-2); color: var(--paper); font-size: 11px; font-weight: 740; }
-.sticker.paid .icon { filter: saturate(0.25); opacity: 0.6; }
+.sticker.paid .icon { opacity: 0.5; }
 .outside .stickers { opacity: 0.55; }
 .hinted .stickers { opacity: 1; }
 .hinted .sticker { transform: translateY(-3px) rotate(0deg) scale(1.16); }
@@ -170,7 +170,7 @@ button.day:active .day-num { transform: scale(0.88); }
   border-radius: 8px;
   background: var(--paper);
   color: var(--ink);
-  box-shadow: 0 0 0 0.5px var(--edge), 0 1px 3px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.4));
+  box-shadow: 0 0 0 0.5px var(--edge), 0 1px 2px light-dark(rgb(20 22 26 / 0.12), rgb(0 0 0 / 0.4));
   font-size: 10.5px;
   font-weight: 720;
   letter-spacing: -0.01em;
@@ -209,7 +209,7 @@ button.day:active .day-num { transform: scale(0.88); }
 
 /* The turning page. See FlyingPage in Pad.tsx. */
 .pad-shadow { position: absolute; inset: 0; border-radius: var(--page-radius); overflow: hidden; pointer-events: none; }
-.pad-shadow div { height: 100%; background: linear-gradient(180deg, transparent, light-dark(oklch(0.25 0.05 var(--h) / 0.34), rgb(0 0 0 / 0.55)) 8%, transparent 55%); }
+.pad-shadow div { height: 100%; background: linear-gradient(180deg, transparent, light-dark(rgb(20 22 26 / 0.16), rgb(0 0 0 / 0.45)) 6%, transparent 34%); }
 .pad-scene { position: absolute; inset: 0; perspective: 1100px; perspective-origin: 50% 0; pointer-events: none; }
 .pad-scene * { animation: none !important; transition: none !important; }
 .flyer { transform-origin: 50% 0; transform-style: preserve-3d; }
@@ -218,7 +218,7 @@ button.day:active .day-num { transform: scale(0.88); }
 .side { position: absolute; inset: 0 0 -1.2px; overflow: hidden; background: var(--paper); }
 .side.back { background: var(--paper-back); }
 .strip-window { position: absolute; left: 0; top: 0; height: var(--page-h); }
-.side > i { --dark: light-dark(oklch(0.3 0.05 var(--h)), #000); position: absolute; inset: 0; opacity: 0; }
+.side > i { --dark: light-dark(#4a4d54, #000); position: absolute; inset: 0; opacity: 0; }
 .dark-upper { background: linear-gradient(0deg, transparent, var(--dark)); }
 .dark-lower { background: linear-gradient(180deg, transparent, var(--dark)); }
 .flyer > .strip > .side { border-radius: var(--page-radius) var(--page-radius) 0 0; }
@@ -229,9 +229,9 @@ button.day:active .day-num { transform: scale(0.88); }
 .dial-stage {
   --dial-bezel: var(--edge);
   --dial-inner-bezel: var(--edge);
-  --dial-elapsed: light-dark(oklch(0.55 0.1 var(--h) / 0.11), oklch(0.1 0.02 var(--h) / 0.32));
-  --dial-weekend: light-dark(oklch(0.5 0.08 var(--h) / 0.16), oklch(0.85 0.06 var(--h) / 0.13));
-  --dial-tick: light-dark(oklch(0.35 0.05 var(--h) / 0.36), oklch(0.95 0.02 var(--h) / 0.3));
+  --dial-elapsed: light-dark(#f5f5f6, #1b1c1f);
+  --dial-weekend: light-dark(#e6e6e9, #323338);
+  --dial-tick: light-dark(#b9bbc0, #5a5c62);
   --dial-tick-weekend: var(--ink-3);
   position: relative;
   width: 392px;
@@ -313,7 +313,7 @@ button.day:active .day-num { transform: scale(0.88); }
   stroke-width: 1;
 }
 .dial-progress-arc {
-  stroke: light-dark(oklch(0.49 0.14 var(--h) / 0.4), oklch(0.8 0.11 var(--h) / 0.45));
+  stroke: var(--accent);
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -446,7 +446,6 @@ button.day:active .day-num { transform: scale(0.88); }
 }
 .dial-icon-wrap.paid .icon {
   opacity: 0.68;
-  filter: saturate(0.32);
 }
 .dial-day.single:hover {
   z-index: 6;
@@ -504,7 +503,6 @@ button.day:active .day-num { transform: scale(0.88); }
 }
 .dial-stack-item.paid .icon {
   opacity: 0.68;
-  filter: saturate(0.32);
 }
 
 .dial-stack-count {
@@ -575,10 +573,8 @@ button.day:active .day-num { transform: scale(0.88); }
   padding-top: 8px;
   text-align: center;
   pointer-events: none;
-  background: linear-gradient(180deg, light-dark(#fff, oklch(0.36 0.028 var(--h))), light-dark(oklch(0.975 0.008 var(--h)), oklch(0.31 0.026 var(--h))));
-  box-shadow: 0 0 0 0.5px var(--edge),
-    0 2px 3px light-dark(oklch(0.32 0.06 var(--h) / 0.12), rgb(0 0 0 / 0.25)),
-    0 9px 16px -5px light-dark(oklch(0.32 0.06 var(--h) / 0.28), rgb(0 0 0 / 0.45));
+  background: var(--paper);
+  box-shadow: var(--lift-high);
 }
 .dial-amounts { display: flex; flex-direction: column; align-items: center; font-weight: 800; font-stretch: 104%; letter-spacing: -0.03em; line-height: 1.14; }
 .dial-amt-row { display: inline-flex; }
