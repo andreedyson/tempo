@@ -1,5 +1,5 @@
 /* Development only: the popover in a normal browser with sample data and no Rust.
-   pnpm dev, then http://localhost:5183/preview.html?theme=dark&data=empty|one|full
+   pnpm dev, then http://localhost:5183/preview.html?theme=dark&data=empty|one|few|full
    It isn't part of the built app. Real date rules live in src-tauri/src/schedule.rs. */
 import { mockIPC } from "@tauri-apps/api/mocks";
 import { emit } from "@tauri-apps/api/event";
@@ -30,7 +30,14 @@ const all: Row[] = [
   ["n", "Concert ticket", "category:other", "", 750000, "IDR", "2027-01-16", { kind: "once" }],
 ];
 const data = query.get("data") ?? "full";
-let rows = data === "empty" ? [] : data === "one" ? all.filter((r) => r[5] === "USD") : all;
+// Nothing left this month, a long name and a large amount.
+const few: Row[] = [
+  ["a", "MacBook installments", "category:loan", "12 months", 3142000, "IDR", "2027-01-01", M],
+  ["b", "Internet", "category:internet", "", 222000, "IDR", "2027-01-05", M],
+  ["c", "Claude", "brand:claude", "", 387000, "IDR", "2027-01-07", M],
+  ["d", "Office rent for the second floor, including parking", "category:rent", "", 128450000, "IDR", "2027-01-11", M],
+];
+let rows = data === "empty" ? [] : data === "few" ? few : data === "one" ? all.filter((r) => r[5] === "USD") : all;
 const paid = new Set(["a2026-12-03", "b2026-12-12", "c2026-12-15", "l2026-12-04", "l2026-12-11", "l2026-12-18"]);
 
 const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;

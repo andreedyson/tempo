@@ -80,8 +80,14 @@ export const api = {
   quit: () => invoke<void>("quit"),
 };
 
+// Making a formatter is slow and a month needs dozens, so each kind is made once.
+const formatters = new Map<string, Intl.DateTimeFormat>();
+
 /** Dates arrive as "2026-12-27". Built from parts so no time zone can shift them. */
 export function formatDate(iso: string, options: Intl.DateTimeFormatOptions): string {
   const [y = 0, m = 1, d = 1] = iso.split("-").map(Number);
-  return new Intl.DateTimeFormat("en-GB", options).format(new Date(y, m - 1, d));
+  const kind = JSON.stringify(options);
+  let formatter = formatters.get(kind);
+  if (!formatter) formatters.set(kind, (formatter = new Intl.DateTimeFormat("en-GB", options)));
+  return formatter.format(new Date(y, m - 1, d));
 }

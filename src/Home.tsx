@@ -1,14 +1,18 @@
-import { useState } from "react";
+import { type CSSProperties, useState } from "react";
 import { api, type Cell, formatDate, type Payment, type System, type View } from "./api";
 import type { Page } from "./App";
+import { when } from "./calendar";
 import { SERVICES } from "./catalog";
-import { MonthInstrument } from "./Dial";
-import { Glyph, Icon, IconButton, PaidSeal, TempoMark } from "./parts";
+import { Month, readViewMode, saveViewMode, type ViewMode } from "./Month";
+import { Glyph, Icon, IconButton, PaidSeal, Segments, TempoMark } from "./parts";
 
 type Props = {
   view: View;
   system: System | undefined;
   selected: string | null;
+  landed: string | null;
+  /** "open" when the popover just appeared, "back" when returning from another page. */
+  arrival: "open" | "back";
   onSelect: (date: string | null) => void;
   onShowDay: (date: string) => void;
   onMonth: (period: string | null) => void;
@@ -19,20 +23,64 @@ function paymentKey(p: Payment): string {
   return `${p.id}:${p.due}`;
 }
 
-export function Home({ view, system, selected, onSelect, onShowDay, onMonth, onPage }: Props) {
+const MODES = [
+  [
+    "dial",
+    <>
+      <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <circle cx="7" cy="7" r="5.2" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M7 7L10 4.5" className="mode-hand" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+      Dial
+    </>,
+  ],
+  [
+    "grid",
+    <>
+      <svg width="12" height="12" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
+        <path d="M2.8 3.2h8.4c.6 0 1 .4 1 1v6.6c0 .6-.4 1-1 1H2.8c-.6 0-1-.4-1-1V4.2c0-.6.4-1 1-1Zm.5 3v4.1h7.4V6.2H3.3Z" fillRule="evenodd" />
+        <path d="M4.4 1.6v2.6M9.6 1.6v2.6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+      Grid
+    </>,
+  ],
+] as const;
+
+export function Home({ view, system, selected, landed, arrival, onSelect, onShowDay, onMonth, onPage }: Props) {
+  const [mode, setMode] = useState<ViewMode>(readViewMode);
+  // The day whose payment is under the pointer, in the month or in the list. Both point it out.
+  const [hint, setHint] = useState<string | null>(null);
   const cell = view.weeks.flat().find((c) => c.date === selected && !c.outside);
 
   return (
-    <main className="home">
+    <main className={`home arrive-${arrival}`}>
       <header className="topbar">
-        <IconButton glyph="gear" label="Settings" onClick={() => onPage({ name: "settings" })} />
-        <span className="brand-title">Tempo</span>
-        <button type="button" className="add-btn" onClick={() => onPage({ name: "pick" })}>
+        <IconButton glyph="gear" label="Settings" className="icon-button gear" onClick={() => onPage({ name: "settings" })} />
+        <Segments
+          label="Calendar layout"
+          value={mode}
+          options={MODES}
+          onChange={(next) => {
+            setMode(next);
+            saveViewMode(next);
+          }}
+        />
+        <button type="button" className="primary add" onClick={() => onPage({ name: "pick" })}>
           <Glyph name="plus" size={11} /> Add
         </button>
       </header>
 
-      <MonthInstrument view={view} selected={selected} onSelect={onSelect} onMonth={onMonth} />
+      <Month
+        view={view}
+        mode={mode}
+        selected={selected}
+        hint={hint}
+        landed={landed}
+        onSelect={onSelect}
+        onShowDay={onShowDay}
+        onHint={setHint}
+        onMonth={onMonth}
+      />
 
       <section className="below">
         {view.problem && (
@@ -50,7 +98,7 @@ export function Home({ view, system, selected, onSelect, onShowDay, onMonth, onP
         ) : view.count === 0 ? (
           <Empty onPage={onPage} />
         ) : (
-          <Upcoming view={view} onShowDay={onShowDay} />
+          <Upcoming view={view} hint={hint} onHint={setHint} onShowDay={onShowDay} />
         )}
       </section>
     </main>
@@ -70,41 +118,31 @@ function Notice({ text, action, onAction }: { text: string; action: string; onAc
   );
 }
 
-function when(p: Payment): string {
-  if (p.state === "paid") return "Paid";
-  if (p.days < 0) return p.days === -1 ? "1 day late" : `${-p.days} days late`;
-  if (p.days === 0) return "Today";
-  return p.days === 1 ? "Tomorrow" : `In ${p.days} days`;
-}
-
-function rowSubtitle(p: Payment): string {
-  const short = formatDate(p.due, { weekday: "short", day: "numeric", month: "short" });
-  if (p.state === "overdue") return `${when(p)}, ${short}`;
-  if (p.days === 0) return `Today, ${formatDate(p.due, { day: "numeric", month: "short" })}`;
-  if (p.days === 1) return `Tomorrow, ${formatDate(p.due, { day: "numeric", month: "short" })}`;
-  if (p.days <= 7) return `${when(p)}, ${short}`;
-  return short;
-}
-
 function Pill({ payment }: { payment: Payment }) {
   const tone = payment.state !== "due" ? payment.state : payment.days <= 3 ? "soon" : "later";
   return <span className={`pill ${tone}`}>{when(payment)}</span>;
 }
 
-function Upcoming({ view, onShowDay }: Pick<Props, "view" | "onShowDay">) {
-  const row = (p: Payment) => (
-    <li key={paymentKey(p)}>
-      <button type="button" className={`row ${p.state}`} onClick={() => onShowDay(p.due)}>
-        <Icon icon={p.icon} size={30} />
+type UpcomingProps = Pick<Props, "view" | "onShowDay"> & { hint: string | null; onHint: (date: string | null) => void };
+
+function Upcoming({ view, hint, onHint, onShowDay }: UpcomingProps) {
+  const row = (p: Payment, index: number) => (
+    <li key={paymentKey(p)} style={{ "--i": Math.min(index, 6) } as CSSProperties}>
+      <button
+        type="button"
+        className={`row ${p.state}${p.due === hint ? " hinted" : ""}`}
+        onClick={() => onShowDay(p.due)}
+        onMouseEnter={() => onHint(p.due)}
+        onMouseLeave={() => onHint(null)}
+      >
+        <Icon icon={p.icon} size={34} />
         <span className="who">
           <strong>{p.name}</strong>
-          <small className={p.state === "overdue" ? "late-text" : p.days <= 1 ? "soon-text" : undefined}>
-            {rowSubtitle(p)}
-          </small>
+          <small>{formatDate(p.due, { weekday: "short", day: "numeric", month: "short" })}</small>
         </span>
-        <span className="row-right">
-          <span className="amount">{p.amount}</span>
-          {p.state === "overdue" && <span className="row-flag overdue" aria-hidden="true">!</span>}
+        <span className="how-much">
+          <strong>{p.amount}</strong>
+          <small className={p.state === "overdue" ? "late-text" : p.days <= 3 ? "soon-text" : undefined}>{when(p)}</small>
         </span>
       </button>
     </li>
@@ -115,9 +153,7 @@ function Upcoming({ view, onShowDay }: Pick<Props, "view" | "onShowDay">) {
       {view.overdue.length > 0 && (
         <div className="list-group">
           <h2 className="overdue-heading">
-            <span className="overdue-mark" aria-hidden="true">!</span>
-            <span>Overdue</span>
-            <span className="group-count">{view.overdue.length}</span>
+            Overdue <span className="group-count">{view.overdue.length}</span>
           </h2>
           <ul className="list-frame">{view.overdue.map(row)}</ul>
         </div>
@@ -125,8 +161,7 @@ function Upcoming({ view, onShowDay }: Pick<Props, "view" | "onShowDay">) {
       {view.upcoming.length > 0 && (
         <div className="list-group">
           <h2>
-            <span>Upcoming</span>
-            <span className="group-count">{view.upcoming.length}</span>
+            Upcoming <span className="group-count">{view.upcoming.length}</span>
           </h2>
           <ul className="list-frame">{view.upcoming.map(row)}</ul>
         </div>
@@ -179,14 +214,14 @@ function Day({ cell, onClose, onPage }: { cell: Cell; onClose: () => void; onPag
       {cell.payments.length === 1
         ? cell.payments.map((p) => {
             const key = paymentKey(p);
-            const meta = [p.repeats, p.note].filter(Boolean).join(" · ");
+            const meta = [p.repeats, p.note].filter(Boolean).join(", ");
             return (
               <article
                 key={key}
                 className={`detail-card single ${p.state}${justPaid === key ? " detent-nudge" : ""}`}
               >
                 <div className="line">
-                  <Icon icon={p.icon} size={36} />
+                  <Icon icon={p.icon} size={42} />
                   <span className="who">
                     <strong>{p.name}</strong>
                     {meta && <small>{meta}</small>}
